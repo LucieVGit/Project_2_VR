@@ -24,7 +24,8 @@ public class Experimentmanager : MonoBehaviour
 {
     // ---------------- PARAMETERS (P in MATLAB) ----------------
     [Header("Participant")]
-    public string subject = "01";
+    [Tooltip("Leave empty: participants are numbered automatically (01, 02, 03...). Type an ID to force it.")]
+    public string subject = "";
 
     [Header("Timings in seconds (same as P.* in run_embodiment_task.m)")]
     public float fixDur = 0.750f;
@@ -140,11 +141,16 @@ public class Experimentmanager : MonoBehaviour
     {
         List<Trial> trainTrials = TrialListBuilder.BuildTraining();
         List<Trial> mainTrials  = TrialListBuilder.BuildMain(nCatch);
-        logger = new CsvLogger(subject);
-        Debug.Log($"[Experiment] Data file: {logger.FilePath}");
 
         // ---- TRAINING ----
         yield return ShowInstructions(trainingInstruction);
+
+        // The number is taken only once A is pressed, so opening the app without starting does not use one.
+        if (string.IsNullOrWhiteSpace(subject))
+            subject = CsvLogger.NextSubject();
+        logger = new CsvLogger(subject);
+        Debug.Log($"[Experiment] Participant {subject}, data file: {logger.FilePath}");
+
         for (int i = 0; i < trainTrials.Count; i++)
         {
             Trial tr = trainTrials[i];

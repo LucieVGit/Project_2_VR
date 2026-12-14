@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 /// <summary>
@@ -24,9 +25,34 @@ public class CsvLogger : IDisposable
     public string FilePath { get; }
     private StreamWriter writer;
 
+    private static string DataFolder => Path.Combine(Application.persistentDataPath, "data_exp");
+    private const string LastSubjectKey = "LastSubject";
+
+    /// <summary>
+    /// Next participant number: "01", "02", ... = highest number already used on this device + 1.
+    /// We look at the data files AND at a number saved in PlayerPrefs (small settings Unity keeps
+    /// between two launches), so numbers are not reused even if the CSV files are moved away.
+    /// </summary>
+    public static string NextSubject()
+    {
+        int last = PlayerPrefs.GetInt(LastSubjectKey, 0);
+        if (Directory.Exists(DataFolder))
+            foreach (string file in Directory.GetFiles(DataFolder, "sub-*.csv"))
+            {
+                Match m = Regex.Match(Path.GetFileName(file), @"^sub-(\d+)_");
+                if (m.Success && int.TryParse(m.Groups[1].Value, out int n))
+                    last = Math.Max(last, n);
+            }
+
+        int next = last + 1;
+        PlayerPrefs.SetInt(LastSubjectKey, next);
+        PlayerPrefs.Save();
+        return next.ToString("00", CultureInfo.InvariantCulture);
+    }
+
     public CsvLogger(string subject)
     {
-        string dir = Path.Combine(Application.persistentDataPath, "data_exp");
+        string dir = DataFolder;
         Directory.CreateDirectory(dir);                          // like mkdir if it does not exist
         string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
         FilePath = Path.Combine(dir, $"sub-{subject}_{timestamp}.csv");

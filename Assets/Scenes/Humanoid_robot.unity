@@ -1556,7 +1556,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4566,8 +4566,8 @@ MonoBehaviour:
 
     The response screen stays up for 5 seconds.
 
-    On
-    two trials, identify the robot, press left for Humanoid and right for non-humanoid.
+    On two
+    trials, identify the robot, press left for Humanoid and right for non-humanoid.
 
     After
     each answer, rate your confidence from 1 (not confident) to 9 (very confident)
@@ -4996,6 +4996,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1372395580}
   - component: {fileID: 1372395581}
+  - component: {fileID: 1372395582}
   m_Layer: 0
   m_Name: UI manager
   m_TagString: Untagged
@@ -5031,7 +5032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b408a2170c57c3e4ca55c57310b1c48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Experimentmanager
-  subject: 01
+  subject: 
   fixDur: 0.75
   cueDur: 0.5
   imageDuration: 0.75
@@ -5099,6 +5100,19 @@ MonoBehaviour:
   correctText: {fileID: 1691502097}
   incorrectText: {fileID: 826118063}
   tooSlowText: {fileID: 776737423}
+--- !u!114 &1372395582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372395579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d95d5a19af078942a160c6f94755e5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitExperiment
+  holdDuration: 2
 --- !u!1001 &1373153106
 PrefabInstance:
   m_ObjectHideFlags: 0
